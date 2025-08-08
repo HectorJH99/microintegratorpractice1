@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><artifacts>
+    <artifact name="StudentApi" groupId="com.example.api" version="1.0.0" type="synapse/api" serverRole="EnterpriseServiceBus">
+        <file>src/main/synapse-config/api/StudentApi.xml</file>
+    </artifact>
+    <artifact name="StudentApi_swagger" groupId="com.example.metadata" version="1.0.0" type="synapse/metadata" serverRole="EnterpriseServiceBus">
+        <file>src/main/resources/metadata/StudentApi_swagger.yaml</file>
+    </artifact>
+    <artifact name="StudentApi_metadata" groupId="com.example.metadata" version="1.0.0" type="synapse/metadata" serverRole="EnterpriseServiceBus">
+        <file>src/main/resources/metadata/StudentApi_metadata.yaml</file>
+    </artifact>
+    <artifact name="main_in_seq" groupId="com.example.sequence" version="1.0.0" type="synapse/sequence" serverRole="EnterpriseServiceBus">
+        <file>src/main/synapse-config/sequences/main_in_seq.xml</file>
+    </artifact>
+    <artifact name="check_leap_year_seq" groupId="com.example.sequence" version="1.0.0" type="synapse/sequence" serverRole="EnterpriseServiceBus">
+        <file>src/main/synapse-config/sequences/check_leap_year_seq.xml</file>
+    </artifact>
+    <artifact name="calculate_age_seq" groupId="com.example.sequence" version="1.0.0" type="synapse/sequence" serverRole="EnterpriseServiceBus">
+        <file>src/main/synapse-config/sequences/calculate_age_seq.xml</file>
+    </artifact>
+</artifacts>

@@ -1,0 +1,37 @@
+1. Descomprimir los proyectos.
+2. El backend de spring boot:
+* Ejecutar con mvn spring-boot:run o mvnw spring-boot:run en windows.
+3. El proyecto de micro-integrator:
+Nota: Las rutas son de su sistema.
+* Entrar  a LeapYearIntegrationCompositeExporter/tarjet
+* Cpopyar el .car a la ruta de despliegue de micro-integrator C:\Lng\wso2mi-4.4.0\repository\deployment\server\carbonapps (según sea el caso).
+* Levantar el servidor con micro-integrator.bat desde terminal (si ya está en el path) o ir a C:\Lng\wso2mi-4.4.0\bin y ejecutar micro-integrator.bat
+4. Probar el servicio en postman o cualquier cliente con http://localhost:8290/student/data
+* La solicitud a realizar tiene que ser de tipo post.
+* Ejemplos de json para enviar:
+Datos correctos:
+{
+	"nombre": "hector",
+	"anio_nacimiento": 2000,
+	"carrera": "Sistemas",
+	"entidad_federativa": "Tabasco"
+}
+Datos incorrectos:
+{
+	"nombre": "hector",
+	"anio_nacimiento": "d",
+	"carrera": "Sistemas",
+	"entidad_federativa": "Tabasco"
+}
+{
+	"nombre": "",
+	"anio_nacimiento": 0,
+	"carrera": "Sistemas",
+	"entidad_federativa": "Tabasco"
+}
+{
+	"nombre": "hector",
+	"anio_nacimiento": "",
+	"carrera": "Sistemas",
+	"entidad_federativa": "Tabasco"
+}

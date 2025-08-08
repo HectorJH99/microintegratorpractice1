@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence xmlns="http://ws.apache.org/ns/synapse" name="calculate_age_seq">
+    <script language="js">
+<![CDATA[
+var anioActual = new Date().getFullYear(); 
+var anioNacimiento =parseInt(mc.getProperty('anio_nacimiento')); 
+var edad = anioActual - anioNacimiento;
+var resultado = {
+"nombre": mc.getProperty('nombre'),
+"anio_nacimiento": anioNacimiento,
+"carrera": mc.getProperty('carrera'),
+"entidad_federativa": mc.getProperty('entidad_federativa'),
+"edad": edad,
+"tipoAnio": mc.getProperty('leap_result')
+};
+mc.setPayloadJSON(resultado);
+]]>
+    </script>
+    <respond />
+</sequence>
