@@ -4,8 +4,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,14 +26,17 @@ public class LeapYearController {
         this.service = service;
     }
 
-    @GetMapping({"", "/", "/{year}"})
-    public ResponseEntity<?> chekcLeapYear(@PathVariable(name = "year", required = false) String year) {
+    @PostMapping
+    public ResponseEntity<?> checkLeapYear(@RequestBody Map<String, String> data) {
         try {
-            String result = this.service.checkLeapYear(Integer.parseInt(year));
+            String year   = data.get("year");
+            String result = this.service.checkLeapYear(Integer.parseInt(year.trim()));
             return ResponseEntity.ok().body(Map.of("message", result));
-        } catch (InvalidYearException e1) {
-            return ResponseEntity.badRequest().body(Map.of("message", e1.getMessage()));
-        } catch (IllegalArgumentException e2) {
+        } catch (NumberFormatException e1) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Ingresa un año válido."));
+        } catch (InvalidYearException e2) {
+            return ResponseEntity.badRequest().body(Map.of("message", e2.getMessage()));
+        } catch (Exception e3) {
             return ResponseEntity.internalServerError().body(Map.of("message", "Error interno del servidor."));
         }
     }

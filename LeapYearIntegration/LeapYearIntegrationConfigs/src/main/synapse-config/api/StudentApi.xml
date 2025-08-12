@@ -6,61 +6,35 @@
             <property name="anio_nacimiento" expression="json-eval($.anio_nacimiento)" />
             <property name="carrera" expression="json-eval($.carrera)" />
             <property name="entidad_federativa" expression="json-eval($.entidad_federativa)" />
-
-            <filter xpath="not(string-length(normalize-space($ctx:nombre)) > 0)">
+            <property name="error_flag" value="false" scope="default" />
+            <sequence key="validate_fields_seq" />
+            <filter xpath="$ctx:error_flag = 'false'">
                 <then>
-                    <payloadFactory media-type="json">
-                        <format>
-                            {"error": "el campo nombre es obligatorio" }
-                        </format>
-                    </payloadFactory>
-                    <property name="HTTP_SC" value="400" scope="axis2"></property>
-                    <respond />
+                    <log level="custom">
+                        <property name="DEBUG" expression="fn:concat('Nombre: ', $ctx:nombre)" />
+                        <property name="DEBUG"
+                            expression="fn:concat('Año de nacimiento: ', $ctx:anio_nacimiento)" />
+                        <property name="DEBUG" expression="fn:concat('Carrera: ', $ctx:carrera)" />
+                        <property name="DEBUG"
+                            expression="fn:concat('Entidad federativa: ', $ctx:entidad_federativa)" />
+                    </log>
+                    <sequence key="main_in_seq" />
                 </then>
             </filter>
-            <filter xpath="not(string-length(normalize-space($ctx:anio_nacimiento)) > 0)">
-                <then>
-                    <payloadFactory media-type="json">
-                        <format>
-                            {"error": "el campo anio_nacimiento es obligatorio" }
-                        </format>
-                    </payloadFactory>
-                    <property name="HTTP_SC" value="400" scope="axis2"></property>
-                    <respond />
-                </then>
-            </filter>
-            <filter xpath="not(string-length(normalize-space($ctx:carrera)) > 0)">
-                <then>
-                    <payloadFactory media-type="json">
-                        <format>
-                            {"error": "el campo carrera es obligatorio" }
-                        </format>
-                    </payloadFactory>
-                    <property name="HTTP_SC" value="400" scope="axis2"></property>
-                    <respond />
-                </then>
-            </filter>
-            <filter xpath="not(string-length(normalize-space($ctx:entidad_federativa)) > 0)">
-                <then>
-                    <payloadFactory media-type="json">
-                        <format>
-                            {"error": "el campo entidad_federativa es obligatorio" }
-                        </format>
-                    </payloadFactory>
-                    <property name="HTTP_SC" value="400" scope="axis2"></property>
-                    <respond />
-                </then>
-            </filter>
-
-            <log level="custom">
-                <property name="DEBUG" expression="fn:concat('Nombre: ', $ctx:nombre)" />
-                <property name="DEBUG" expression="fn:concat('Año de nacimiento: ', $ctx:anio_nacimiento)" />
-                <property name="DEBUG" expression="fn:concat('Carrera: ', $ctx:carrera)" />
-                <property name="DEBUG" expression="fn:concat('Entidad federativa: ', $ctx:entidad_federativa)" />
-            </log>
-            <sequence key="main_in_seq" />
         </inSequence>
-        <outSequence />
+        <outSequence>
+            <filter xpath="$ctx:error_flag = 'true'">
+                <then>
+                    <payloadFactory media-type="json">
+                        <format>
+                            {
+                            "message":"$ctx:error_message"
+                            }
+                        </format>
+                    </payloadFactory>
+                </then>
+            </filter>
+        </outSequence>
         <faultSequence />
     </resource>
 </api>

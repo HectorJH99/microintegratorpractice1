@@ -20,6 +20,8 @@
     <module>sequences/main_in_seq</module>
     <module>sequences/check_leap_year_seq</module>
     <module>sequences/calculate_age_seq</module>
+    <module>endpoints/leap_year</module>
+    <module>sequences/validate_fields_seq</module>
   </modules>
   <build>
     <plugins>

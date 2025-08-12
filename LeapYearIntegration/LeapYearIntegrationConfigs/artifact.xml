@@ -17,4 +17,10 @@
     <artifact name="calculate_age_seq" groupId="com.example.sequence" version="1.0.0" type="synapse/sequence" serverRole="EnterpriseServiceBus">
         <file>src/main/synapse-config/sequences/calculate_age_seq.xml</file>
     </artifact>
+    <artifact name="leap_year" groupId="com.example.endpoint" version="1.0.0" type="synapse/endpoint" serverRole="EnterpriseServiceBus">
+        <file>src/main/synapse-config/endpoints/leap_year.xml</file>
+    </artifact>
+    <artifact name="validate_fields_seq" groupId="com.example.sequence" version="1.0.0" type="synapse/sequence" serverRole="EnterpriseServiceBus">
+        <file>src/main/synapse-config/sequences/validate_fields_seq.xml</file>
+    </artifact>
 </artifacts>

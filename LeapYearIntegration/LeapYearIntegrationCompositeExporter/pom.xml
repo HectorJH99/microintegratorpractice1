@@ -17,7 +17,9 @@
     <com.example.sequence_._main_in_seq>capp/EnterpriseServiceBus</com.example.sequence_._main_in_seq>
     <com.example.metadata_._StudentApi_metadata>capp/EnterpriseServiceBus</com.example.metadata_._StudentApi_metadata>
     <com.example.metadata_._StudentApi_swagger>capp/EnterpriseServiceBus</com.example.metadata_._StudentApi_swagger>
+    <com.example.endpoint_._leap_year>capp/EnterpriseServiceBus</com.example.endpoint_._leap_year>
     <com.example.sequence_._check_leap_year_seq>capp/EnterpriseServiceBus</com.example.sequence_._check_leap_year_seq>
+    <com.example.sequence_._validate_fields_seq>capp/EnterpriseServiceBus</com.example.sequence_._validate_fields_seq>
     <artifact.types>jaggery/app=zip,synapse/priority-executor=xml,synapse/inbound-endpoint=xml,service/rule=aar,synapse/message-store=xml,event/stream=json,service/meta=xml,datasource/datasource=xml,synapse/proxy-service=xml,bpel/workflow=zip,synapse/sequence=xml,synapse/endpointTemplate=xml,carbon/application=car,wso2/gadget=dar,synapse/api=xml,synapse/event-source=xml,synapse/message-processors=xml,event/receiver=xml,lib/dataservice/validator=jar,synapse/template=xml,synapse/endpoint=xml,lib/carbon/ui=jar,lib/synapse/mediator=jar,synapse/metadata=yaml,event/publisher=xml,synapse/local-entry=xml,synapse/task=xml,webapp/jaxws=war,registry/resource=zip,synapse/configuration=xml,service/axis2=aar,synapse/lib=zip,synapse/sequenceTemplate=xml,event/execution-plan=siddhiql,service/dataservice=dbs,web/application=war,lib/library/bundle=jar</artifact.types>
     <com.example.api_._StudentApi>capp/EnterpriseServiceBus</com.example.api_._StudentApi>
     <com.example.sequence_._calculate_age_seq>capp/EnterpriseServiceBus</com.example.sequence_._calculate_age_seq>
@@ -42,8 +44,20 @@
       <type>yaml</type>
     </dependency>
     <dependency>
+      <groupId>com.example.endpoint</groupId>
+      <artifactId>leap_year</artifactId>
+      <version>1.0.0</version>
+      <type>xml</type>
+    </dependency>
+    <dependency>
       <groupId>com.example.sequence</groupId>
       <artifactId>check_leap_year_seq</artifactId>
+      <version>1.0.0</version>
+      <type>xml</type>
+    </dependency>
+    <dependency>
+      <groupId>com.example.sequence</groupId>
+      <artifactId>validate_fields_seq</artifactId>
       <version>1.0.0</version>
       <type>xml</type>
     </dependency>

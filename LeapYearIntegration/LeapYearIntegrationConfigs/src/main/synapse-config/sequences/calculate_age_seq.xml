@@ -16,5 +16,4 @@ var resultado = {
 mc.setPayloadJSON(resultado);
 ]]>
     </script>
-    <respond />
 </sequence>

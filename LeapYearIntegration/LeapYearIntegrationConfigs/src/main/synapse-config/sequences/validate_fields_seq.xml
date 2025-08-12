@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence xmlns="http://ws.apache.org/ns/synapse" name="validate_fields_seq">
+    <filter
+        xpath="string-length(normalize-space($ctx:nombre)) = 0 
+                   or string-length(normalize-space($ctx:anio_nacimiento)) = 0
+                   or string-length(normalize-space($ctx:carrera)) = 0
+                   or string-length(normalize-space($ctx:entidad_federativa)) = 0">
+        <then>
+            <property name="error_flag" value="true" scope="default" />
+            <property name="error_message" value="Todos los campos son obligatorios" scope="default" />
+        </then>
+        <else>
+            <property name="error_flag" value="false" scope="default" />
+        </else>
+    </filter>
+</sequence>

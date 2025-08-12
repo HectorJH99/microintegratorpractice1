@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sequence xmlns="http://ws.apache.org/ns/synapse" name="check_leap_year_seq">
-    <property name="uri.var.year" expression="fn:normalize-space($ctx:anio_nacimiento)" />
+    <property name="year" expression="fn:normalize-space($ctx:anio_nacimiento)" />
+
+    <payloadFactory media-type="json">
+        <format>
+            {
+            "year": "$1"
+            }
+        </format>
+        <args>
+            <arg expression="$ctx:year" />
+        </args>
+    </payloadFactory>
 
     <call>
-        <endpoint>
-            <http uri-template="http://localhost:8080/leapyear/{uri.var.year}" method="GET" />
-        </endpoint>
+        <endpoint key="leap_year" />
     </call>
 
     <switch source="$axis2:HTTP_SC">
@@ -23,7 +32,6 @@
                     <arg expression="$ctx:leap_result" />
                 </args>
             </payloadFactory>
-            <respond />
         </case>
         <case regex="500">
             <property name="leap_result" expression="json-eval($.message)" />
@@ -35,7 +43,6 @@
                     <arg expression="$ctx:leap_result" />
                 </args>
             </payloadFactory>
-            <respond />
         </case>
         <default>
             <payloadFactory media-type="json">
@@ -46,7 +53,7 @@
                     <arg expression="$axis2:HTTP_SC" />
                 </args>
             </payloadFactory>
-            <respond />
         </default>
     </switch>
+    <respond />
 </sequence>
